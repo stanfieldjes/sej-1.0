@@ -23,6 +23,7 @@ public class SejClient implements ClientModInitializer {
 		SlimeRod.register();
 		RenderDistanceKey.register();
 		HealQueueClient.register();
+		BrewingClient.register();
 
 		BlockRenderLayerMap.INSTANCE.putBlock(GunpowderTrailBlock.BLOCK, RenderLayer.getCutout());
 		ColorProviderRegistry.BLOCK.register(

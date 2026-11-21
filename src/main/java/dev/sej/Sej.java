@@ -121,6 +121,7 @@ public class Sej implements ModInitializer {
 		PackRules.register();
 		HealQueue.register();
 		PlantGeneration.register();
+		Brewing.register();
 
 		LOGGER.info("SEJ initialized");
 	}
