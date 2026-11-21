@@ -28,7 +28,6 @@ public class KeyBindsScreen extends Screen {
     private static final int SCROLLBAR_WIDTH = 6;
 
     private static final String ZOOMIFY_ZOOM = "zoomify.key.zoom";
-    private static final String NT_TOGGLE_FOG = "key.nostalgic_tweaks.toggle_fog";
     private static final String SVC_PUSH_TO_TALK = "key.push_to_talk";
     private final Screen parent;
     private final List<Row> rows = new ArrayList<>();
@@ -73,7 +72,7 @@ public class KeyBindsScreen extends Screen {
                 options.playerListKey,
                 options.chatKey,
                 find(options, ZOOMIFY_ZOOM),
-                find(options, NT_TOGGLE_FOG),
+                RenderDistanceKey.KEY,
                 find(options, SVC_PUSH_TO_TALK));
 
         int center = this.width / 2;

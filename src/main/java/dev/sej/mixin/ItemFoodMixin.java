@@ -1,6 +1,7 @@
 package dev.sej.mixin;
 
 import dev.sej.FoodHealConfig;
+import dev.sej.HealQueue;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -15,12 +16,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(Item.class)
 public abstract class ItemFoodMixin {
 
-    /** Can't eat at full health. */
+    /** Can't eat once health plus the healing already queued reaches full. */
     @Inject(method = "use", at = @At("HEAD"), cancellable = true)
-    private void preventOvereating(World world, PlayerEntity user, Hand hand, CallbackInfoReturnable<TypedActionResult<ItemStack>> cir) {
+    private void sej$preventOvereating(World world, PlayerEntity user, Hand hand,
+                                       CallbackInfoReturnable<TypedActionResult<ItemStack>> cir) {
         ItemStack stack = user.getStackInHand(hand);
 
-        if (FoodHealConfig.isFood(stack.getItem()) && user.getHealth() >= user.getMaxHealth()) {
+        if (FoodHealConfig.isFood(stack.getItem()) && !HealQueue.canEat(user)) {
             cir.setReturnValue(TypedActionResult.fail(stack));
         }
     }

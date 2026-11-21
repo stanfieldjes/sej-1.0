@@ -119,6 +119,8 @@ public class Sej implements ModInitializer {
 		GunpowderTrailBlock.register();
 		MobSpawnEggItem.register();
 		PackRules.register();
+		HealQueue.register();
+		PlantGeneration.register();
 
 		LOGGER.info("SEJ initialized");
 	}

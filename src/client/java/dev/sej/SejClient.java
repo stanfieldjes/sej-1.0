@@ -21,6 +21,8 @@ public class SejClient implements ClientModInitializer {
 		UniformDyes.register();
 		EntityRendererRegistry.register(ThrowableBricks.BRICK_ENTITY, FlyingItemEntityRenderer::new);
 		SlimeRod.register();
+		RenderDistanceKey.register();
+		HealQueueClient.register();
 
 		BlockRenderLayerMap.INSTANCE.putBlock(GunpowderTrailBlock.BLOCK, RenderLayer.getCutout());
 		ColorProviderRegistry.BLOCK.register(

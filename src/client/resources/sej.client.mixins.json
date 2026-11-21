@@ -10,6 +10,7 @@
     "CreateWorldScreenMixin",
     "DeathScreenMixin",
     "DrawContextInvoker",
+    "FaintHeartsMixin",
     "FishingBobberRendererMixin",
     "GameMenuScreenMixin",
     "HandledScreenAccessor",

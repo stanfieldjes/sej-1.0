@@ -956,8 +956,10 @@
     "minecraft:red_bed",
     "minecraft:tnt",
     "minecraft:item_frame",
-    "minecraft:cauldron",
-    "minecraft:flower_pot"
+    "minecraft:flower_pot",
+    "minecraft:bowl",
+    "minecraft:mushroom_stew",
+    "minecraft:pumpkin_pie"
   ],
   "inputs": [
     "minecraft:beetroot",

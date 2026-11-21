@@ -26,6 +26,7 @@
     "GrassBlockMixin",
     "GunpowderDispenserMixin",
     "GunpowderPlaceMixin",
+    "HealQueuePlayerMixin",
     "ItemBarMixin",
     "ItemFoodMixin",
     "LightningEntityMixin",

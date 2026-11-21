@@ -17,9 +17,8 @@ public class FoodHealConfig {
         FOOD_HEALTH.put(Items.COD, 4.0F);
         FOOD_HEALTH.put(Items.PORKCHOP, 5.0F);
         FOOD_HEALTH.put(Items.COOKED_COD, 8.0F);
-        FOOD_HEALTH.put(Items.MUSHROOM_STEW, 8.0F);
         FOOD_HEALTH.put(Items.COOKED_PORKCHOP, 10.0F);
-        FOOD_HEALTH.put(Items.GOLDEN_APPLE, 20.0F); // full heal
+        FOOD_HEALTH.put(Items.GOLDEN_APPLE, 20.0F);
     }
 
     public static boolean isFood(Item item) {
