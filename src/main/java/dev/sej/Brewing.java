@@ -49,9 +49,12 @@ public final class Brewing {
 	public static final int HEALING_COLOR = 0xC62F2B;
 	public static final int HARMING_COLOR = 0x8B6543;
 
+	/** How far a splash reaches from where the bottle lands, in blocks (SplashRadiusMixin). Vanilla: 4. */
+	public static final double SPLASH_RADIUS = 2.0;
+
 	/**
 	 * Health healed or taken by anyone a splash reaches (2 = 1 heart), whatever the distance and
-	 * undead or not (InstantEffectsMixin). A splash reaches about 4 blocks from where it lands.
+	 * undead or not (InstantEffectsMixin).
 	 */
 	public static final float HEALING_AMOUNT = 6.0F;
 	public static final float HARMING_AMOUNT = 6.0F;

@@ -364,6 +364,7 @@
     "minecraft:glass_pane",
     "minecraft:glistering_melon_slice",
     "minecraft:glow_item_frame",
+    "minecraft:glowstone",
     "minecraft:gold_ingot_from_blasting_deepslate_gold_ore",
     "minecraft:gold_ingot_from_blasting_gold_ore",
     "minecraft:gold_ingot_from_blasting_nether_gold_ore",
@@ -956,8 +957,6 @@
     "minecraft:tnt",
     "minecraft:item_frame",
     "minecraft:flower_pot",
-    "minecraft:bowl",
-    "minecraft:mushroom_stew",
     "minecraft:pumpkin_pie"
   ],
   "inputs": [

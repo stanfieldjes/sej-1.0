@@ -1,6 +1,7 @@
 package dev.sej;
 
 import net.fabricmc.fabric.api.entity.event.v1.ServerEntityWorldChangeEvents;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
@@ -18,9 +19,8 @@ import java.util.Map;
  * Food heals slowly instead of all at once. Eating adds the food's healing (FoodHealConfig) to a
  * queue, which is paid out a little at a time. The queue never holds more than the player is
  * missing, and food can't be eaten once health plus the queue reaches full.
- *
+ * Taking damage empties the queue, so food only heals you while you're left alone.
  * The queue lives on the player (HealQueuePlayerMixin) and is saved with them. Dying empties it.
- *
  * The client is told the health the queue heals up to, not how much is left: that number stays the
  * same while the queue pays out, so the client never sees the queue shrink before its health rises
  * (which made the faint hearts flicker). Call {@link #register()} from onInitialize.
@@ -64,6 +64,15 @@ public final class HealQueue {
 		});
 		ServerEntityWorldChangeEvents.AFTER_PLAYER_CHANGE_WORLD.register((player, origin, destination) -> SENT.remove(player));
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> SENT.remove(handler.getPlayer()));
+
+		// Getting hurt cancels whatever food healing is still to come. This fires once a hit has
+		// got past the "can't be hurt" checks (creative mode, fire resistance against fire...).
+		ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> {
+			if (amount > 0 && entity instanceof ServerPlayerEntity player) {
+				((Holder) player).sej$setPendingHeal(0);
+			}
+			return true; // never stops the damage itself
+		});
 	}
 
 	/** Health still waiting to be healed. Works on both client and server. */
